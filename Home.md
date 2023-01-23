@@ -1,0 +1,55 @@
+Running multiqc on data dropped from ISAAC
+
+Once you're logged into ISAAC, navigate to where your `pwd` output is `/lustre/isaac/proj/UTK0204/230120_A01770_0024_BHVMNKDRX2/fastq.365471/UTK_tault1_Beever_TSeay_20230120/`.
+
+If you type `ls` here, it should display all the .fastq files.
+
+# Run fastqc
+
+My understanding is that multiqc has to aggregate the outputs from the fastqc run, not sure if this is true or not but it's just what I've done.
+
+We're going to create an `sbatch` submission. Unlike centaur/sphinx, we cannot run code on the login node (which is just typing in the command line). So, we'll do the following:
+
+```
+cd ../
+mkdir 1_fastqc
+cd 1_fastqc
+ln -s ../UTK_tault1_Beever_TSeay_20230120/*.fastq.gz .
+```
+
+This should soft/symbolic link all the files into your directory called 1_fastqc. This will help make sure we never make changes to the original data and screw something up. Check that all the files moved over and are blue by doing `ls`.
+
+```
+touch fastqc.sh
+nano fastqc.sh
+```
+
+This will pull you into a file called fastqc.sh. We are going to copy-paste the following into this empty file:
+
+```
+#!/bin/bash
+#SBATCH -J seay_fastqc
+#SBATCH -A ISAAC-UTK0171
+#SBATCH --nodes=1
+#SBATCH --ntasks=48
+#SBATCH --partition=condo-trowan1
+#SBATCH --qos=condo
+#SBATCH --time=05:00:00
+#SBATCH --error=job.e%J
+#SBATCH --output=job.o%J
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=tault1@utk.edu
+
+module load fastqc
+fastqc *.fastq.gz
+```
+
+To exit from this file, use `ctrl + x` and then select `y` to save the file. Now, it will return you back to the directory where this file is located. You can check by typing `ls` and see that you'll have all the files and then a file called `fastqc.sh`. 
+
+Now, type:
+
+```
+sbatch fastqc.sh
+```
+
+It will begin running fastqc on your files.
