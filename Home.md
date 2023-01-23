@@ -41,7 +41,7 @@ This will pull you into a file called fastqc.sh. We are going to copy-paste the 
 #SBATCH --mail-user=tault1@utk.edu
 
 module load fastqc
-fastqc *.fastq.gz
+fastqc -t 2 *.fastq.gz
 ```
 
 To exit from this file, use `ctrl + x` and then select `y` to save the file. Now, it will return you back to the directory where this file is located. You can check by typing `ls` and see that you'll have all the files and then a file called `fastqc.sh`. 
