@@ -29,7 +29,7 @@ This will pull you into a file called fastqc.sh. We are going to copy-paste the 
 ```
 #!/bin/bash
 #SBATCH -J seay_fastqc
-#SBATCH -A ISAAC-UTK0171
+#SBATCH -A ISAAC-UTK0204
 #SBATCH --nodes=1
 #SBATCH --ntasks=48
 #SBATCH --partition=condo-trowan1
