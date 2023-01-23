@@ -53,3 +53,43 @@ sbatch fastqc.sh
 ```
 
 It will begin running fastqc on your files. You can check how it's going by typing `ls` and watching the progression, or by typing `squeue -u tault1` which will display empty if your task failed OR show you the time in progress. You will get an email saying it began and if it failed/completed.
+
+# Run multiqc 
+
+First, we'll have to install multiqc because it's not on the servers.
+
+```
+pip install multiqc 
+```
+
+Test that this worked by calling the help documentation.
+
+```
+multiqc --help
+```
+
+If that pulled up the help documentation, you're good to go. Ok. Now, navigate to the directory that contains all the .html files. Because we can't work on the login node, we'll have to make another sbatch file.
+
+```
+touch multiqc.sh
+nano multiqc.sh
+```
+
+The following information will go into your multiqc.sh:
+
+```
+#!/bin/bash
+#SBATCH -J seay_multiqc
+#SBATCH -A ISAAC-UTK0171
+#SBATCH --nodes=1
+#SBATCH --ntasks=48
+#SBATCH --partition=condo-trowan1
+#SBATCH --qos=condo
+#SBATCH --time=05:00:00
+#SBATCH --error=job.e%J
+#SBATCH --output=job.o%J
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=tault1@utk.edu
+
+multiqc .
+```
