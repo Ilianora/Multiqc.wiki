@@ -52,7 +52,7 @@ Now, type:
 sbatch fastqc.sh
 ```
 
-It will begin running fastqc on your files. You can check how it's going by typing `ls` and watching the progression, or by typing `squeue -u tault1` which will display empty if your task failed OR show you the time in progress. You will get an email saying it began and if it failed/completed.
+It will begin running fastqc on your files. You can check how it's going by typing `ls` and watching the progression, or by typing `squeue -u tault1` which will display empty if your task failed OR show you the time in progress. You will get an email saying it began and if it failed/completed. Once you receive the complete email, you should have a .html file for each sample.
 
 # Run multiqc 
 
@@ -93,3 +93,6 @@ The following information will go into your multiqc.sh:
 
 multiqc .
 ```
+
+Now, you'll have a file called `multiqc_report.html`. We can `scp` this to our computers. Open Terminal (Mac)/Command Prompt (Windows) on your own computer.
+
