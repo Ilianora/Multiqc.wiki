@@ -52,4 +52,4 @@ Now, type:
 sbatch fastqc.sh
 ```
 
-It will begin running fastqc on your files.
+It will begin running fastqc on your files. You can check how it's going by typing `ls` and watching the progression, or by typing `squeue -u tault1` which will display empty if your task failed OR show you the time in progress. You will get an email saying it began and if it failed/completed.
