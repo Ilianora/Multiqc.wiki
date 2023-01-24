@@ -32,8 +32,8 @@ This will pull you into a file called fastqc.sh. We are going to copy-paste the 
 #SBATCH -A ISAAC-UTK0204
 #SBATCH --nodes=1
 #SBATCH --ntasks=48
-#SBATCH --partition=condo-trowan1
-#SBATCH --qos=condo
+#SBATCH --partition=condo-ut-genomics
+#SBATCH --qos=genomics
 #SBATCH --time=05:00:00
 #SBATCH --error=job.e%J
 #SBATCH --output=job.o%J
@@ -75,7 +75,7 @@ touch multiqc.sh
 nano multiqc.sh
 ```
 
-The following information will go into your multiqc.sh:
+The following information will go into your multiqc.sh (keep in mind my following code does not produce an interactive multiqc plot):
 
 ```
 #!/bin/bash
@@ -94,5 +94,66 @@ The following information will go into your multiqc.sh:
 multiqc .
 ```
 
-Now, you'll have a file called `multiqc_report.html`. We can `scp` this to our computers. Open Terminal (Mac)/Command Prompt (Windows) on your own computer.
+Now, you'll have a file called `multiqc_report.html`. We can `scp` this to our computers. Open Terminal (Mac)/Command Prompt (Windows) on your own computer. 
+
+# Running trimmomatic
+
+Maddie's version: 
+
+I don't have any quality clipping in mine because I was testing the adapter removal. So, if you decide to do it my way, you may want to include the sliding window, head crop, etc.
+
+```
+#!/bin/bash
+#SBATCH -J removeadapters_mh
+#SBATCH --nodes=1
+#SBATCH --ntasks=48
+#SBATCH -A ACF-UTK0171
+#SBATCH --qos=genomics
+#SBATCH --partition=condo-ut-genomics
+#SBATCH -t 48:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=mhennige@vols.utk.edu
+
+module load trimmomatic
+trimmomatic -version
+
+for i in $(find -L ./ -type f -name "*.fastq.gz" | while read F; do basename $F | rev | cut -c 25- | rev; done | sort | uniq)
+do
+echo $i
+java -jar /lustre/isaac/proj/UTK0171/mhennige/rnaseq_analysis/3_trimming/trimmomatic/Trimmomatic-0.39/trimmomatic-0.39.jar \
+    PE \
+    -phred33 \
+    -trimlog ${i}_trimlog.txt \
+    -summary ${i}_trimsummary.txt \
+    ${i}_ME_L001_R1_001.fastq.gz ${i}_ME_L001_R2_001.fastq.gz \
+    ${i}_R1_paired.fastq.gz ${i}_R1_unpaired.fastq.gz ${i}_R2_paired.fastq.gz ${i}_R2_unpaired.fastq.gz \
+    ILLUMINACLIP:trimmomatic/Trimmomatic-0.39/adapters/TruSeq3-PE-2.fa:2:30:7 \
+    MINLEN:15
+done
+```
+
+Leif's way:
+
+Leif put his adapters into a file where he was running his trimming, and called it 'adapters.fa'. He also specified some other trimming parameters.
+
+```
+#!/bin/bash
+#SBATCH -J trim
+#SBATCH --nodes=1
+#SBATCH --ntasks=48
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p condo-ut-genomics
+#SBATCH -q genomics
+#SBATCH -t 48:00:00
+
+module load trimmomatic
+
+for file in ../merged_raw/Leif_20221108_5*R1.fastq.gz
+do
+ID=$( basename $file | sed 's/_R1.fastq.gz//g')
+trimmomatic PE -threads 6 -summary $ID'stats'.txt ../merged_raw/$ID'_R1.fastq.gz' ../merged_raw/$ID'_R2.fastq.gz' -baseout $ID'trimmed.fastq'.gz \
+ILLUMINACLIP:adapters.fa:2:30:7 HEADCROP:2 SLIDINGWINDOW:13:28 MINLEN:73
+
+done
+```
 
