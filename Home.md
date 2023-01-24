@@ -105,6 +105,28 @@ module load trimmomatic
 trimmomatic -version
 ```
 
+I suggest making a new directory for the trimming. Check that your `pwd` puts you in the directory where you already have a directory named 1_fastqc.
+
+```
+mkdir 2_trimming
+cd 2_trimming
+```
+
+Soft/symbolic link the files over.
+
+```
+ln -s ../UTK_tault1_Beever_TSeay_20230120/*.fastq.gz .
+```
+
+Make the script.
+
+```
+touch trimming.sh
+nano trimming.sh
+```
+
+The code below is what can go into that file. You can look through our code and see what works best for you.
+
 Maddie's version: 
 
 I don't have any quality clipping in mine because I was testing the adapter removal. So, if you decide to do it my way, you may want to include the sliding window, head crop, etc. I installed ISAAC locally, so it's a little different in comparison. 
