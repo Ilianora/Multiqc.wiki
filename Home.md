@@ -98,9 +98,16 @@ Now, you'll have a file called `multiqc_report.html`. We can `scp` this to our c
 
 # Running trimmomatic
 
+Trimmomatic is already a package available on ISAAC. You can check it by typing:
+
+```
+module load trimmomatic
+trimmomatic -version
+```
+
 Maddie's version: 
 
-I don't have any quality clipping in mine because I was testing the adapter removal. So, if you decide to do it my way, you may want to include the sliding window, head crop, etc.
+I don't have any quality clipping in mine because I was testing the adapter removal. So, if you decide to do it my way, you may want to include the sliding window, head crop, etc. I installed ISAAC locally, so it's a little different in comparison. 
 
 ```
 #!/bin/bash
@@ -134,7 +141,7 @@ done
 
 Leif's way:
 
-Leif put his adapters into a file where he was running his trimming, and called it 'adapters.fa'. He also specified some other trimming parameters.
+Leif put his adapters into a file where he was running his trimming, and called it 'adapters.fa'. He also specified some other trimming parameters. He ran his using the trimmomatic available on ISAAC.
 
 ```
 #!/bin/bash
