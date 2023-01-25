@@ -185,6 +185,7 @@ ILLUMINACLIP:adapters.fa:2:30:7 HEADCROP:2 SLIDINGWINDOW:13:28 MINLEN:73
 
 done
 ```
+## Trimmomatic error
 
 To test how the for loop creates the basename (variable called ID here), we can run a for loop in the login node that'll just spit out file names.
 
