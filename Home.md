@@ -186,3 +186,37 @@ ILLUMINACLIP:adapters.fa:2:30:7 HEADCROP:2 SLIDINGWINDOW:13:28 MINLEN:73
 done
 ```
 
+To test how the for loop creates the basename (variable called ID here), we can run a for loop in the login node that'll just spit out file names.
+
+```
+for file in *R1_001.fastq.gz
+do
+ID=$( basename $file | sed 's/_R1.fastq.gz//g')
+echo $ID
+done
+```
+
+Theoretically, this should spit out only the beginnings of your sample names so that we know it's inputting correctly. It should return names like "H5Rowan_Beever20230120_S352_L002" and nothing else. 
+
+If this works, then we can try to fix the for loop. Let's edit the file to look something like this (although you can edit your filtering parameters again for whatever you had it set at):
+
+```
+#!/bin/bash
+#SBATCH -J trim
+#SBATCH --nodes=1
+#SBATCH --ntasks=48
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p condo-ut-genomics
+#SBATCH -q genomics
+#SBATCH -t 48:00:00
+
+module load trimmomatic
+
+for file in *R1_001.fastq.gz
+do
+ID=$( basename $file | sed 's/_R1_001.fastq.gz//g')
+trimmomatic PE -threads 6 -summary ${ID}_stats.txt ${ID}_R1_001.fastq.gz ${ID}_R2_001.fastq.gz -baseout ${ID}_trimmed.fastq.gz \
+ILLUMINACLIP:adapters.fa:2:30:7 HEADCROP:2 SLIDINGWINDOW:13:28 MINLEN:73
+
+done
+```
