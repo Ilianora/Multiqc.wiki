@@ -28,17 +28,17 @@ This will pull you into a file called fastqc.sh. We are going to copy-paste the 
 
 ```
 #!/bin/bash
-#SBATCH -J seay_fastqc
-#SBATCH -A ISAAC-UTK0204
+#SBATCH -J garrett_fastqc
+#SBATCH -A ACF-UTK0171
 #SBATCH --nodes=1
-#SBATCH --ntasks=48
-#SBATCH --partition=condo-ut-genomics
-#SBATCH --qos=genomics
+#SBATCH --ntasks=2
+#SBATCH --partition=condo-trowan1
+#SBATCH --qos=condo
 #SBATCH --time=05:00:00
 #SBATCH --error=job.e%J
 #SBATCH --output=job.o%J
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=tault1@utk.edu
+#SBATCH --mail-user=gfrankl2@utk.edu
 
 module load fastqc
 fastqc -t 2 *.fastq.gz
